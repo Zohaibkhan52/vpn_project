@@ -1,0 +1,5 @@
+*
+!node_agent/requirements.txt
+!node_agent/app
+!deploy/local-node/entrypoint.sh
+**/__pycache__

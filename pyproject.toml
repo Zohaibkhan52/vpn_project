@@ -1,0 +1,86 @@
+[project]
+name = "vpn-backend"
+version = "1.0.0"
+description = "VPN control-plane backend (control API + node agent)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.165.2",
+    "uvicorn[standard]==0.55.0",
+    "gunicorn==27.0.1",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "sqlalchemy[asyncio]==2.1.10",
+    "asyncpg==0.32.0",
+    "alembic==1.20.1",
+    "redis==5.3.1",
+    "arq==0.28.0",
+    "pyjwt[crypto]==2.15.1",
+    "argon2-cffi==25.1.0",
+    "pyotp==2.12.4",
+    "slowapi==0.1.10",
+    "httpx==0.29.0",
+    "cryptography==51.0.1",
+    "structlog==26.1.0",
+    "prometheus-fastapi-instrumentator==8.1.0",
+    "sentry-sdk[fastapi]==3.0.2",
+    "google-auth==2.63.3",
+    "cbor2==6.3.0",
+    "psutil==7.2.2",
+    "email-validator==2.4.0",
+    "uvicorn-worker==0.4.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "pytest-cov==7.1.0",
+    "respx==0.23.1",
+    "factory-boy==3.3.3",
+    "aiosqlite==0.22.1",
+    "ruff==0.17.6",
+    "mypy==2.4.1",
+    "pre-commit==4.7.0",
+    "pip-audit==2.10.1",
+    "types-psutil",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["control_api/alembic/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "ASYNC", "RUF", "SIM"]
+ignore = ["S101", "B008", "RUF012", "S603", "S607"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S105", "S106", "S107", "S108", "S311", "SIM115", "E501"]
+"control_api/app/core/config.py" = ["S105"]
+"control_api/app/schemas/admin.py" = ["S105"]
+
+[tool.mypy]
+python_version = "3.12"
+platform = "linux"
+strict = true
+ignore_missing_imports = true
+plugins = ["pydantic.mypy"]
+disallow_untyped_decorators = false
+disallow_subclassing_any = false
+warn_return_any = false
+
+[tool.coverage.run]
+concurrency = ["greenlet", "thread"]
+branch = false
+source = ["app"]
+
+[tool.coverage.report]
+exclude_also = ['if TYPE_CHECKING:', 'raise NotImplementedError', '^\s*\.\.\.$']
+fail_under = 85
