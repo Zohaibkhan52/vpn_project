@@ -54,7 +54,6 @@ def create_app() -> FastAPI:
     app.state.limiter = limiter
     register_exception_handlers(app)
 
-    # Starlette runs the last-added middleware first.
     app.add_middleware(SlowAPIMiddleware)
     app.add_middleware(AdminIPAllowlistMiddleware)
     app.add_middleware(SecureHeadersMiddleware)

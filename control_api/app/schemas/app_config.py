@@ -6,6 +6,7 @@ from pydantic import BaseModel
 
 
 class FreeTierLimits(BaseModel):
+    
     """Free-tier limits shown in the app."""
 
     enabled: bool
@@ -15,6 +16,7 @@ class FreeTierLimits(BaseModel):
 
 
 class AppConfigOut(BaseModel):
+
     """Startup configuration for the app."""
 
     min_supported_version: str
