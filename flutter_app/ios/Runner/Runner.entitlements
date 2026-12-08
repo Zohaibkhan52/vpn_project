@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Network Extensions → Packet Tunnel. -->
+	<key>com.apple.developer.networking.networkextension</key>
+	<array>
+		<string>packet-tunnel-provider</string>
+	</array>
+	<!-- Shared with WGExtension. Must equal AppIds.iosAppGroup in
+	     lib/core/config/env.dart. TODO(release): real bundle id. -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.example.vpnProject</string>
+	</array>
+</dict>
+</plist>
